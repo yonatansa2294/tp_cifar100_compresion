@@ -59,4 +59,33 @@ CANDIDATOS: dict[str, dict] = {
             ("dws", 128, 1, 2, 1),                           # 4x4
         ],
     },
+
+    # --- Competencia (ronda 2): menos MACs a 16x16 ---
+    # Para el score, 1 M de MACs vale lo mismo que ~7,5 KB de pesos. A 16x16 cada
+    # parámetro de una pointwise cuesta 256 MACs; a 4x4, sólo 16. Así que adelgazamos
+    # 16x16 y dejamos los canales para 8x8 y 4x4.
+    "c_a": {
+        "stem": (16, 1),
+        "stages": [
+            ("dws", 32, 1, 2, 1), ("dws", 32, 1, 1, 1),      # 16x16
+            ("dws", 96, 1, 2, 1), ("dws", 96, 3, 1, 1),      # 8x8
+            ("dws", 192, 1, 2, 1),                           # 4x4
+        ],
+    },
+    "c_b": {
+        "stem": (16, 1),
+        "stages": [
+            ("dws", 32, 1, 2, 1), ("dws", 32, 1, 1, 1),      # 16x16
+            ("dws", 80, 1, 2, 1), ("dws", 80, 3, 1, 1),      # 8x8
+            ("dws", 160, 1, 2, 1), ("dws", 160, 1, 1, 1),    # 4x4
+        ],
+    },
+    "c_c": {
+        "stem": (16, 1),
+        "stages": [
+            ("dws", 32, 1, 2, 1),                            # 16x16
+            ("dws", 96, 1, 2, 1), ("dws", 96, 2, 1, 1),      # 8x8
+            ("dws", 160, 1, 2, 1),                           # 4x4
+        ],
+    },
 }
