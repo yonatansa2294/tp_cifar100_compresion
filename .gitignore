@@ -1,0 +1,8 @@
+salidas/
+datasets/
+*.espdl
+*.info
+ENUNCIADO.html
+__pycache__/
+baseline_resnet56.json
+.venv/
