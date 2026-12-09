@@ -89,3 +89,10 @@ CANDIDATOS: dict[str, dict] = {
         ],
     },
 }
+
+# --- Ronda 3: las mismas, con ReLU6 (activaciones acotadas => menos pérdida en int8) ---
+# DESCARTADO sin entrenar: ESP-DL fusiona Conv+ReLU pero guarda cada Clip (ReLU6) como
+# una capa aparte, y el .espdl crece ~20 KB (c_b: 107,7 -> 127,4 KB, score +0,010).
+# La pérdida int8 la atacamos con Cross-Layer Equalization (cle.py), que no cuesta pesos.
+CANDIDATOS["c_a6"] = {**CANDIDATOS["c_a"], "act": "relu6"}
+CANDIDATOS["c_b6"] = {**CANDIDATOS["c_b"], "act": "relu6"}

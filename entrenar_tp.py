@@ -11,10 +11,13 @@ así la receta es exactamente la de la cátedra. Mismos argumentos:
 
 import modelos
 from arquitecturas import CANDIDATOS
+from comun import construir_tp
 
 modelos.CONFIGS.update(CANDIDATOS)  # mismo dict que importa entrenar.py
 
 import entrenar  # noqa: E402  (después de registrar las configs)
+
+entrenar.construir = construir_tp  # agrega la opción "act": "relu6" de las configs
 
 if __name__ == "__main__":
     entrenar.main()

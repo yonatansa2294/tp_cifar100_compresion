@@ -19,7 +19,8 @@ import torch
 
 import evaluar as ev
 from arquitecturas import CANDIDATOS
-from modelos import construir, exportar_onnx
+from comun import construir_tp as construir
+from modelos import exportar_onnx
 
 
 def medir(cfg: dict) -> dict:
